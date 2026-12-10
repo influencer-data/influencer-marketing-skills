@@ -3,7 +3,7 @@
     export APIFY_TOKEN=...            # https://console.apify.com/settings/integrations
     pip install -r requirements.txt
     python find_influencers.py --platform instagram --keywords "vegan recipes" \
-        --followers-min 10000 --followers-max 150000 --audience-country "United Kingdom" --max 50
+        --followers-min 10000 --followers-max 150000 --audience-country "United Kingdom" --no-brands --max 50
 
 Runs the influencer-data/influencer-search Actor on Apify: pay per creator returned
 ($0.005 each on Apify's free plan, less on paid plans).
@@ -28,6 +28,7 @@ def main() -> None:
     p.add_argument("--followers-max", type=int)
     p.add_argument("--audience-country", action="append", help="Audience in this country (repeatable).")
     p.add_argument("--audience-share", type=int, default=30, help="Minimum share of the audience in those countries, in percent (default 30).")
+    p.add_argument("--no-brands", action="store_true", help="Instagram: leave brand and business pages out.")
     p.add_argument("--max", type=int, default=50, help="How many creators to return (you pay per creator).")
     p.add_argument("--out", default="influencers.csv")
     args = p.parse_args()
@@ -45,6 +46,8 @@ def main() -> None:
         run_input["followersMin"] = args.followers_min
     if args.followers_max:
         run_input["followersMax"] = args.followers_max
+    if args.no_brands:
+        run_input["excludeBusinessAccounts"] = True
     if args.audience_country:
         run_input["audienceLocations"] = args.audience_country
         run_input["audienceLocationMinShare"] = args.audience_share

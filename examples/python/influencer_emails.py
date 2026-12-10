@@ -57,7 +57,9 @@ def main() -> None:
         for r in found:
             writer.writerow({**r, "allEmails": ", ".join(r.get("allEmails") or []), "phones": ", ".join(r.get("phones") or [])})
 
-    print(f"{len(found)} emails from {len(rows)} creators checked, saved to {args.out}")
+    print(f"{len(found)} emails saved to {args.out}")
+    if run.status_message:
+        print(run.status_message)
 
 
 if __name__ == "__main__":
