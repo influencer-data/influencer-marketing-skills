@@ -206,6 +206,10 @@ Yes, with an HTTP request to the Apify API or Apify's native integrations. See [
 
 Questions or a missing filter? [Open an issue](https://github.com/influencer-data/influencer-marketing-skills/issues).
 
+## Privacy
+
+This repo collects nothing. The skills and the MCP server send your inputs to the Actors, which run on your own Apify account under Apify's [privacy policy](https://docs.apify.com/legal/privacy-policy) and [terms](https://docs.apify.com/legal/general-terms-and-conditions). The Actors return public profile data only.
+
 ## License
 
 [MIT](LICENSE). The Actors are paid services on the Apify Store, billed by Apify per result.

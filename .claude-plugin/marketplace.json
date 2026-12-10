@@ -6,8 +6,7 @@
   },
   "metadata": {
     "description": "Influencer marketing skills for AI agents: find Instagram, TikTok, YouTube and LinkedIn influencers by niche and audience, get creator emails, check fake followers and audience demographics, estimate influencer prices, and analyze LinkedIn engagement, through the Influencer Data Actors on Apify.",
-    "version": "1.0.0",
-    "repository": "https://github.com/influencer-data/influencer-marketing-skills"
+    "version": "1.0.0"
   },
   "plugins": [
     {
