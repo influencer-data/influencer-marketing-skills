@@ -1,0 +1,17 @@
+{
+  "name": "influencer-data-examples",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Find influencers and vet their audience from Node.js with the Influencer Data Actors on Apify.",
+  "scripts": {
+    "find": "node find-influencers.mjs",
+    "vet": "node vet-influencers.mjs"
+  },
+  "dependencies": {
+    "apify-client": "^2.12.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

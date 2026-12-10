@@ -1,0 +1,11 @@
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+*.csv
+!examples/**/sample-*.csv
+input.json
+storage/
+.DS_Store

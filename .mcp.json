@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "influencer-data": {
+      "type": "http",
+      "url": "https://mcp.apify.com?tools=influencer-data/influencer-search,influencer-data/influencer-audience-report,influencer-data/fake-follower-checker,influencer-data/influencer-price-calculator,influencer-data/instagram-email-finder,influencer-data/tiktok-email-finder,influencer-data/youtube-email-finder,influencer-data/similar-influencers-finder,influencer-data/linkedin-influencer-search,influencer-data/linkedin-profile-analyzer"
+    }
+  }
+}

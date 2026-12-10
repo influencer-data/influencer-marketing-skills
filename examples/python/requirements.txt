@@ -1,0 +1,2 @@
+# Python 3.11 or newer
+apify-client>=3
