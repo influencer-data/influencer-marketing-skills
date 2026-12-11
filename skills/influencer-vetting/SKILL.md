@@ -1,10 +1,10 @@
 ---
 name: influencer-vetting
-description: Vet Instagram, TikTok and YouTube influencers before a deal - audience demographics (audience countries, cities, age, gender, languages, interests), fake followers and audience credibility, engagement rate against similar accounts, follower growth, and estimated price per post, reel, story or video. Use when the user asks to "check fake followers", "audit an influencer", "is this influencer's audience real", "what's their audience by country", "influencer audience demographics", "how much should I pay this creator", "influencer rate card" or "vet these creators before a campaign". Runs the influencer-data/influencer-audience-report, fake-follower-checker and influencer-price-calculator Apify Actors (pay per creator analysed). Does not find new creators (use influencer-search).
+description: Vet Instagram, TikTok and YouTube influencers before a deal - audience demographics (audience countries, cities, age, gender, languages, interests), fake followers and audience credibility, engagement rate against similar accounts, follower growth, and estimated price per post, reel, story or video. Use when the user asks to "check fake followers", "audit an influencer", "is this influencer's audience real", "what's their audience by country", "influencer audience demographics", "how much should I pay this creator", "influencer rate card" or "vet these creators before a campaign". Runs the influencer-data/influencer-audience-report, instagram-audience-demographics, tiktok-audience-demographics, fake-follower-checker and influencer-price-calculator Apify Actors (pay per creator analysed). Also answers "what share of their audience is in my target market". Does not find new creators (use influencer-search).
 license: MIT
 metadata:
   author: Influencer Data
-  version: "1.0.0"
+  version: "1.1.0"
   keywords: "influencer vetting, fake follower checker, audience demographics, influencer audit, audience credibility, engagement rate, influencer pricing, influencer rate card, instagram, tiktok, youtube, apify"
 ---
 
@@ -12,7 +12,7 @@ metadata:
 
 Turn "are these creators worth it?" into one verdict per creator: who the audience is and where it lives, how much of it is real, how engagement compares with similar accounts, and what a post should cost, with the cost of the check stated first.
 
-Disclosure: this skill routes to three pay-per-result Actors on the Apify Store built by the author of this skill: `influencer-data/influencer-audience-report`, `influencer-data/fake-follower-checker` and `influencer-data/influencer-price-calculator`. No affiliate or tracking parameters are used.
+Disclosure: this skill routes to five pay-per-result Actors on the Apify Store built by the author of this skill: `influencer-data/influencer-audience-report`, `influencer-data/instagram-audience-demographics`, `influencer-data/tiktok-audience-demographics`, `influencer-data/fake-follower-checker` and `influencer-data/influencer-price-calculator`. No affiliate or tracking parameters are used.
 
 ## Example prompts
 
@@ -47,6 +47,8 @@ Out of scope (the boundary):
 | The user needs | Actor | Price (free plan → Gold) |
 |---|---|---|
 | Full picture: audience countries, cities, ages, gender, languages, interests, credibility, follower types, engagement benchmark, growth, prices, similar creators | `influencer-data/influencer-audience-report` | $0.29 → $0.22 per report |
+| Instagram only: audience plus the share of followers in the user's target market (`targetCountries`, `targetAgeRanges`, `targetGender`; optional `audienceSource: likers`), flat country, city and age-by-gender columns, real followers, notable followers | `influencer-data/instagram-audience-demographics` | $0.25 → $0.20 per report |
+| TikTok only: audience plus target-market share, flat country and age-by-gender columns, average views, shares, saves | `influencer-data/tiktok-audience-demographics` | $0.19 → $0.155 per report |
 | Fake followers only (Instagram) | `influencer-data/fake-follower-checker` | $0.15 → $0.12 per audit |
 | Price per post, reel, story or video only | `influencer-data/influencer-price-calculator` | $0.12 → $0.10 per estimate |
 
@@ -57,7 +59,7 @@ The fake follower checker is Instagram-only. For TikTok and YouTube audience qua
 - **Audience credibility** (`audienceCredibilityPercent`): the share of followers that look like real, active people. `fakeFollowerRisk` turns it into a label: Low at 75% and above, Medium from 60%, High below 60%.
 - **Follower types:** `realFollowersPercent`, `suspiciousFollowersPercent`, `massFollowersPercent` (accounts following thousands of others) and `influencerFollowersPercent`.
 - **Engagement:** `engagementRatePercent` is per follower on Instagram and per view on TikTok and YouTube, so compare it within one platform. `engagementPercentile` and `credibilityPercentile` compare the creator with similar accounts, which is fairer than a fixed threshold.
-- **Fit:** check `topAudienceCountry` and `topAudienceCountryPercent`, plus `audienceCountries`, `audienceAges` and `audienceFemalePercent`, against the market the user is buying.
+- **Fit:** check `topAudienceCountry` and `topAudienceCountryPercent`, plus `audienceCountries`, `audienceAges` and `audienceFemalePercent`, against the market the user is buying. With the demographics Actors, pass the market as targets and rank by `targetAudienceSharePercent` (country share × age-and-gender share, an estimate) and `estimatedTargetFollowers`; `targetFit` is High at 25%+, Medium 10–25%, Low under 10%.
 - **Growth:** `followerGrowthPercent` over `growthMonths`. A sudden jump with low credibility is a warning sign.
 - **Price:** `priceEstimates` (min and max per format, in `currency`) with `pricingFactors`. Treat it as a fair range for negotiating, not a quote.
 

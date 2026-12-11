@@ -1,18 +1,18 @@
 ---
 name: influencer-search
-description: Find Instagram, TikTok and YouTube influencers by niche, follower count, engagement rate, creator location, language and audience demographics (audience country, gender, age, language), and return a ranked creator table with profile links, followers, engagement rate, average likes and views, and bio. Use when the user asks to "find influencers", "find micro-influencers in <niche>", "find TikTok creators with a US audience", "find YouTubers about <topic>", "build an influencer list", "influencer discovery", "influencer search API" or "creators whose audience is in <country>". Runs the influencer-data/influencer-search Apify Actor (pay per creator returned). Does not return emails (use influencer-emails) or full audience reports (use influencer-vetting).
+description: Find Instagram, TikTok and YouTube influencers by niche, follower count, engagement rate, creator location, language and audience demographics (audience country, gender, age, language), and return a ranked creator table with profile links, followers, engagement rate, average likes and views, and bio. Use when the user asks to "find influencers", "find micro-influencers in <niche>", "find TikTok creators with a US audience", "find YouTubers about <topic>", "build an influencer list", "influencer discovery", "influencer search API" or "creators whose audience is in <country>". Runs the influencer-data/influencer-search Apify Actor, or instagram-influencer-search / tiktok-influencer-search for one-platform briefs that need Reels plays, real-follower, brand, view, share or save filters (pay per creator returned). Does not return emails (use influencer-emails) or full audience reports (use influencer-vetting).
 license: MIT
 metadata:
   author: Influencer Data
-  version: "1.0.0"
-  keywords: "influencer search, influencer discovery, find influencers, micro influencers, instagram influencers, tiktok creators, youtube channels, audience demographics, creator search api, influencer marketing, apify"
+  version: "1.1.0"
+  keywords: "influencer search, instagram influencer search, tiktok influencer search, influencer discovery, find influencers, micro influencers, instagram influencers, tiktok creators, youtube channels, audience demographics, creator search api, influencer marketing, apify"
 ---
 
 # Influencer search: Instagram, TikTok and YouTube
 
 Turn a brief ("vegan food creators in the UK, 10k to 100k followers, audience mostly British") into a ranked table of creators with followers, engagement rate, average likes and views, bio and profile link, and say what it costs before running.
 
-Disclosure: this skill routes to `influencer-data/influencer-search`, a pay-per-result Actor on the Apify Store built by the author of this skill. No affiliate or tracking parameters are used.
+Disclosure: this skill routes to `influencer-data/influencer-search`, `influencer-data/instagram-influencer-search` and `influencer-data/tiktok-influencer-search`, pay-per-result Actors on the Apify Store built by the author of this skill. No affiliate or tracking parameters are used.
 
 ## Example prompts
 
@@ -41,6 +41,14 @@ Out of scope (the boundary):
 3. **State the cost and confirm above about $5.** The price is per creator returned (see Cost).
 4. **Run the Actor** and read the dataset.
 5. **Deliver** a table: username, profile link, followers, engagement rate (%), average likes or views, and one line of bio. Mention the run's notes (`SUMMARY.notes`), for example "NYC read as New York City" or a filter that was widened.
+
+### Which Actor
+
+- **`influencer-search`**: any platform, including YouTube. One platform per run (`platform`).
+- **`instagram-influencer-search`**: Instagram briefs that need what only Instagram has. No `platform` input. Extra inputs: `avgViewsMin` / `avgViewsMax` (average Reels plays), `realFollowersMinPercent` (share of real followers, 70–80 is a sensible floor), `sponsoredBrands` (did sponsored posts for these brands), `hasSponsoredPosts`, `mentions` (tagged these accounts), `similarTo` (content like one creator), `accountCategory` ("Fitness Trainer"), `creatorInterests` and `audienceInterests` (names from the form's list, e.g. "Beauty & Cosmetics"), `followerGrowthMinPercent` + `followerGrowthMonths` ("1", "2", "3" or "6"), `audienceSource` (`followers`, `followers_or_engagers`, `engagers`). `excludeBusinessAccounts` and `excludePrivate` are on by default. Rows add `accountType`, `audienceCredibilityPercent` (with the real-followers filter) and `followerGrowthPercent`.
+- **`tiktok-influencer-search`**: TikTok briefs about reach. No `platform` input. Extra inputs: `avgViewsMin` / `avgViewsMax`, `avgSharesMin`, `avgSavesMin`, `followerGrowthMinPercent` + `followerGrowthMonths`, `mentions`, `audienceLikeCreator` (followers like one creator's), and `sortBy` values `avg_views` and `likes_growth`. Rows add `avgViews`, `viewsToFollowersPercent` and `followerGrowthPercent`. Locations match countries only.
+
+The shared inputs below work the same in all three. Same price per creator.
 
 ### Mapping a brief to inputs
 
