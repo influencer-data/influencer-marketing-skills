@@ -33,6 +33,9 @@ You pay per result on your own Apify account, with no subscription: for example 
 
 ## Data and privacy
 
-The Actors return public profile data and aggregated, anonymous audience estimates; no individual follower's data. Runs happen on your Apify account under [Apify's privacy policy](https://docs.apify.com/legal/privacy-policy). The plugin itself stores nothing.
+The Actors return public profile data (names, bios, published business emails) and aggregated, anonymous audience estimates; no individual follower's data. The plugin itself stores nothing.
+
+- **Where data goes:** only to Apify. The tools run through Apify's MCP server (`mcp.apify.com`); when an agent uses the Apify CLI or HTTP API instead, the same Actors are called at `api.apify.com`. No other service is contacted.
+- **Retention:** run inputs and results stay in your Apify account for your plan's retention period, under [Apify's privacy policy](https://docs.apify.com/legal/privacy-policy). The Actors keep a rolling log of search requests, with a one-way hash in place of your Apify account id, to run and improve the service.
 
 Source, examples and issues: [github.com/influencer-data/influencer-marketing-skills](https://github.com/influencer-data/influencer-marketing-skills).
