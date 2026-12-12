@@ -32,7 +32,7 @@ Out of scope (the boundary):
 ## Prerequisites
 
 - An Apify account ([sign up](https://console.apify.com/sign-up)). The free plan works, with lower limits (below).
-- Authentication: `apify login` (Apify CLI), the `APIFY_TOKEN` environment variable, or the Apify MCP server with OAuth.
+- Authentication: the Apify MCP server with OAuth (sign in once, no token to paste), or `apify login` (Apify CLI). For the HTTP API, put the user's Apify API token in place of `YOUR_APIFY_TOKEN`.
 
 ## Workflow
 
@@ -79,10 +79,10 @@ Connect `https://mcp.apify.com?tools=influencer-data/linkedin-influencer-search,
 ### Option C: HTTP API
 
     curl -s -X POST "https://api.apify.com/v2/acts/influencer-data~linkedin-profile-analyzer/run-sync-get-dataset-items" \
-      -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+      -H "Authorization: Bearer YOUR_APIFY_TOKEN" -H "Content-Type: application/json" \
       -d '{"profileUrls": ["https://www.linkedin.com/in/justinwelsh"]}'
 
-Never put the token in the URL.
+Never put the token in the URL or in a file.
 
 ## Output
 

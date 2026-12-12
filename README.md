@@ -24,11 +24,11 @@ Each skill is a complete workflow, not a thin wrapper: it tells the agent how to
 
 | Task | Skill | Actor | Price per result (Apify free plan → Gold) |
 |---|---|---|---|
-| Find influencers by niche, size, engagement and audience country, gender, age, language | [`influencer-search`](skills/influencer-search/SKILL.md) | [Influencer Search](https://apify.com/influencer-data/influencer-search) (all three platforms), [Instagram Influencer Search](https://apify.com/influencer-data/instagram-influencer-search) (Reels plays, real followers, brands worked with), [TikTok Influencer Search](https://apify.com/influencer-data/tiktok-influencer-search) (average views, shares, saves, growth) | $0.005 → $0.0035 per creator |
-| Audience demographics, fake followers, credibility, growth, estimated price, share of your target market | [`influencer-vetting`](skills/influencer-vetting/SKILL.md) | [Audience Report](https://apify.com/influencer-data/influencer-audience-report), [Instagram Audience Demographics](https://apify.com/influencer-data/instagram-audience-demographics), [TikTok Audience Demographics](https://apify.com/influencer-data/tiktok-audience-demographics), [Fake Follower Checker](https://apify.com/influencer-data/fake-follower-checker), [Price Calculator](https://apify.com/influencer-data/influencer-price-calculator) | $0.29 → $0.22 per report (Instagram $0.25 → $0.20, TikTok $0.19 → $0.155); $0.15 → $0.12 per audit; $0.12 → $0.10 per estimate |
-| Creators' public business emails, for handles you have or by niche | [`influencer-emails`](skills/influencer-emails/SKILL.md) | [Instagram](https://apify.com/influencer-data/instagram-email-finder), [TikTok](https://apify.com/influencer-data/tiktok-email-finder), [YouTube](https://apify.com/influencer-data/youtube-email-finder) Email Finder | $0.025 → $0.019 per email found |
-| Lookalikes of creators you already like | [`lookalike-influencers`](skills/lookalike-influencers/SKILL.md) | [Similar Influencers Finder](https://apify.com/influencer-data/similar-influencers-finder) | $0.004 → $0.003 per creator |
-| LinkedIn B2B creators and Top Voices; engagement rate and activity of any profile | [`linkedin-influencers`](skills/linkedin-influencers/SKILL.md) | [LinkedIn Influencer Search](https://apify.com/influencer-data/linkedin-influencer-search), [LinkedIn Profile Analyzer](https://apify.com/influencer-data/linkedin-profile-analyzer) | $0.0045 per creator; $0.010 per profile |
+| Find influencers by niche, size, engagement and audience country, gender, age, language | [`influencer-search`](plugins/influencer-data/skills/influencer-search/SKILL.md) | [Influencer Search](https://apify.com/influencer-data/influencer-search) (all three platforms), [Instagram Influencer Search](https://apify.com/influencer-data/instagram-influencer-search) (Reels plays, real followers, brands worked with), [TikTok Influencer Search](https://apify.com/influencer-data/tiktok-influencer-search) (average views, shares, saves, growth) | $0.005 → $0.0035 per creator |
+| Audience demographics, fake followers, credibility, growth, estimated price, share of your target market | [`influencer-vetting`](plugins/influencer-data/skills/influencer-vetting/SKILL.md) | [Audience Report](https://apify.com/influencer-data/influencer-audience-report), [Instagram Audience Demographics](https://apify.com/influencer-data/instagram-audience-demographics), [TikTok Audience Demographics](https://apify.com/influencer-data/tiktok-audience-demographics), [Fake Follower Checker](https://apify.com/influencer-data/fake-follower-checker), [Price Calculator](https://apify.com/influencer-data/influencer-price-calculator) | $0.29 → $0.22 per report (Instagram $0.25 → $0.20, TikTok $0.19 → $0.155); $0.15 → $0.12 per audit; $0.12 → $0.10 per estimate |
+| Creators' public business emails, for handles you have or by niche | [`influencer-emails`](plugins/influencer-data/skills/influencer-emails/SKILL.md) | [Instagram](https://apify.com/influencer-data/instagram-email-finder), [TikTok](https://apify.com/influencer-data/tiktok-email-finder), [YouTube](https://apify.com/influencer-data/youtube-email-finder) Email Finder | $0.025 → $0.019 per email found |
+| Lookalikes of creators you already like | [`lookalike-influencers`](plugins/influencer-data/skills/lookalike-influencers/SKILL.md) | [Similar Influencers Finder](https://apify.com/influencer-data/similar-influencers-finder) | $0.004 → $0.003 per creator |
+| LinkedIn B2B creators and Top Voices; engagement rate and activity of any profile | [`linkedin-influencers`](plugins/influencer-data/skills/linkedin-influencers/SKILL.md) | [LinkedIn Influencer Search](https://apify.com/influencer-data/linkedin-influencer-search), [LinkedIn Profile Analyzer](https://apify.com/influencer-data/linkedin-profile-analyzer) | $0.0045 per creator; $0.010 per profile |
 
 ## Install for AI agents
 
@@ -68,7 +68,7 @@ claude mcp add --transport http influencer-data "https://mcp.apify.com?tools=inf
 
 **Claude Desktop and claude.ai:** Settings → Connectors → Add custom connector, and paste the URL above.
 
-**Cursor** (`~/.cursor/mcp.json`) and other clients that take a JSON config, using the same shape as [`.mcp.json`](.mcp.json) in this repo:
+**Cursor** (`~/.cursor/mcp.json`) and other clients that take a JSON config, using the same shape as [`.mcp.json`](plugins/influencer-data/.mcp.json) in this repo:
 
 ```json
 {
@@ -165,11 +165,11 @@ Audience report rows add `audienceCredibilityPercent`, `realFollowersPercent`, `
 
 | Skill | Use it to… | You get |
 |---|---|---|
-| [`influencer-search`](skills/influencer-search/SKILL.md) | Find creators by keywords, bio, hashtags, size, engagement, creator location and audience demographics | A ranked creator table with followers, engagement rate, average likes and views |
-| [`influencer-vetting`](skills/influencer-vetting/SKILL.md) | Check a shortlist before a deal | A verdict per creator: audience fit, credibility and fake-follower risk, engagement percentile, price range |
-| [`influencer-emails`](skills/influencer-emails/SKILL.md) | Collect creators' published business emails | A contact table; you pay only when an email is found |
-| [`lookalike-influencers`](skills/lookalike-influencers/SKILL.md) | Find creators like the ones that already work for you | Lookalikes per seed, by audience or by content |
-| [`linkedin-influencers`](skills/linkedin-influencers/SKILL.md) | Find B2B creators and Top Voices; analyze LinkedIn profiles | Active creators with a live activity check; engagement rate, posting frequency and best posts per profile |
+| [`influencer-search`](plugins/influencer-data/skills/influencer-search/SKILL.md) | Find creators by keywords, bio, hashtags, size, engagement, creator location and audience demographics | A ranked creator table with followers, engagement rate, average likes and views |
+| [`influencer-vetting`](plugins/influencer-data/skills/influencer-vetting/SKILL.md) | Check a shortlist before a deal | A verdict per creator: audience fit, credibility and fake-follower risk, engagement percentile, price range |
+| [`influencer-emails`](plugins/influencer-data/skills/influencer-emails/SKILL.md) | Collect creators' published business emails | A contact table; you pay only when an email is found |
+| [`lookalike-influencers`](plugins/influencer-data/skills/lookalike-influencers/SKILL.md) | Find creators like the ones that already work for you | Lookalikes per seed, by audience or by content |
+| [`linkedin-influencers`](plugins/influencer-data/skills/linkedin-influencers/SKILL.md) | Find B2B creators and Top Voices; analyze LinkedIn profiles | Active creators with a live activity check; engagement rate, posting frequency and best posts per profile |
 
 ## Pricing
 
@@ -189,7 +189,7 @@ Use `audienceLocations` with `audienceLocationMinShare`, for example `["United K
 Run [Instagram Audience Demographics](https://apify.com/influencer-data/instagram-audience-demographics) or [TikTok Audience Demographics](https://apify.com/influencer-data/tiktok-audience-demographics) with `targetCountries`, `targetAgeRanges` and `targetGender`. Each row gives `targetAudienceSharePercent`, `estimatedTargetFollowers` and a High, Medium or Low `targetFit`.
 
 **How do I check an influencer's fake followers?**
-Run the [`influencer-vetting`](skills/influencer-vetting/SKILL.md) skill or the [Fake Follower Checker](https://apify.com/influencer-data/fake-follower-checker). You get audience credibility, the share of real, suspicious and mass-following accounts, and a Low, Medium or High risk label.
+Run the [`influencer-vetting`](plugins/influencer-data/skills/influencer-vetting/SKILL.md) skill or the [Fake Follower Checker](https://apify.com/influencer-data/fake-follower-checker). You get audience credibility, the share of real, suspicious and mass-following accounts, and a Low, Medium or High risk label.
 
 **How do I get influencer emails?**
 The email finders return the business email a creator published on their profile, for usernames you have or for a niche. You pay only when an email is found. They don't guess addresses.

@@ -32,7 +32,7 @@ Out of scope (the boundary):
 ## Prerequisites
 
 - An Apify account ([sign up](https://console.apify.com/sign-up)). The free plan works, with lower limits (below).
-- Authentication: `apify login` (Apify CLI), the `APIFY_TOKEN` environment variable, or the Apify MCP server with OAuth.
+- Authentication: the Apify MCP server with OAuth (sign in once, no token to paste), or `apify login` (Apify CLI). For the HTTP API, put the user's Apify API token in place of `YOUR_APIFY_TOKEN`.
 
 ## Workflow
 
@@ -100,10 +100,10 @@ Connect `https://mcp.apify.com?tools=influencer-data/influencer-search` (OAuth s
 ### Option C: HTTP API
 
     curl -s -X POST "https://api.apify.com/v2/acts/influencer-data~influencer-search/run-sync-get-dataset-items" \
-      -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+      -H "Authorization: Bearer YOUR_APIFY_TOKEN" -H "Content-Type: application/json" \
       -d @input.json
 
-Never put the token in the URL. `run-sync` waits up to 300 seconds; for very large runs use `/runs` and poll.
+Never put the token in the URL or in a file. `run-sync` waits up to 300 seconds; for very large runs use `/runs` and poll.
 
 ## Output
 
