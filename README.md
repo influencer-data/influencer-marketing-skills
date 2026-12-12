@@ -5,7 +5,7 @@
 <h1 align="center">Influencer Marketing Skills and API for AI Agents</h1>
 
 <p align="center">
-  Find Instagram, TikTok, YouTube and LinkedIn influencers by niche and audience, get creator emails, check fake followers and audience demographics, and estimate what a post costs, from Claude, Cursor, Codex, ChatGPT or your own code.
+  Find Instagram, TikTok, YouTube and LinkedIn influencers by niche and audience, get creator emails, check fake followers and audience demographics, estimate what a post costs, and research TikTok Shop best sellers and their affiliates, from Claude, Cursor, Codex, ChatGPT or your own code.
 </p>
 
 <p align="center">
@@ -29,6 +29,7 @@ Each skill is a complete workflow, not a thin wrapper: it tells the agent how to
 | Creators' public business emails, for handles you have or by niche | [`influencer-emails`](plugins/influencer-data/skills/influencer-emails/SKILL.md) | [Instagram](https://apify.com/influencer-data/instagram-email-finder), [TikTok](https://apify.com/influencer-data/tiktok-email-finder), [YouTube](https://apify.com/influencer-data/youtube-email-finder) Email Finder | $0.025 → $0.019 per email found |
 | Lookalikes of creators you already like | [`lookalike-influencers`](plugins/influencer-data/skills/lookalike-influencers/SKILL.md) | [Similar Influencers Finder](https://apify.com/influencer-data/similar-influencers-finder) | $0.004 → $0.003 per creator |
 | LinkedIn B2B creators and Top Voices; engagement rate and activity of any profile | [`linkedin-influencers`](plugins/influencer-data/skills/linkedin-influencers/SKILL.md) | [LinkedIn Influencer Search](https://apify.com/influencer-data/linkedin-influencer-search), [LinkedIn Profile Analyzer](https://apify.com/influencer-data/linkedin-profile-analyzer) | $0.0045 per creator; $0.010 per profile |
+| TikTok Shop best sellers, store catalogs and the videos selling a product; the affiliates selling any product, with bio emails | [`tiktok-shop`](plugins/influencer-data/skills/tiktok-shop/SKILL.md) | [TikTok Shop Product Scraper](https://apify.com/influencer-data/tiktok-shop-product-scraper), [TikTok Shop Affiliate Finder](https://apify.com/influencer-data/tiktok-shop-affiliate-finder) | $0.0015 → $0.0010 per product; $0.004 → $0.0028 per affiliate |
 
 ## Install for AI agents
 
@@ -54,7 +55,7 @@ Then run `/mcp` and sign in to Apify once (OAuth, no token to paste).
 The [Apify MCP server](https://docs.apify.com/platform/integrations/mcp) can load exactly these Actors as tools. Add this URL as a remote MCP server or custom connector; you sign in to Apify on first use:
 
 ```text
-https://mcp.apify.com?tools=influencer-data/influencer-search,influencer-data/influencer-audience-report,influencer-data/fake-follower-checker,influencer-data/influencer-price-calculator,influencer-data/instagram-email-finder,influencer-data/tiktok-email-finder,influencer-data/youtube-email-finder,influencer-data/similar-influencers-finder,influencer-data/linkedin-influencer-search,influencer-data/linkedin-profile-analyzer,influencer-data/instagram-influencer-search,influencer-data/tiktok-influencer-search,influencer-data/instagram-audience-demographics,influencer-data/tiktok-audience-demographics
+https://mcp.apify.com?tools=influencer-data/influencer-search,influencer-data/influencer-audience-report,influencer-data/fake-follower-checker,influencer-data/influencer-price-calculator,influencer-data/instagram-email-finder,influencer-data/tiktok-email-finder,influencer-data/youtube-email-finder,influencer-data/similar-influencers-finder,influencer-data/linkedin-influencer-search,influencer-data/linkedin-profile-analyzer,influencer-data/instagram-influencer-search,influencer-data/tiktok-influencer-search,influencer-data/instagram-audience-demographics,influencer-data/tiktok-audience-demographics,influencer-data/tiktok-shop-product-scraper,influencer-data/tiktok-shop-affiliate-finder
 ```
 
 <details>
@@ -170,6 +171,7 @@ Audience report rows add `audienceCredibilityPercent`, `realFollowersPercent`, `
 | [`influencer-emails`](plugins/influencer-data/skills/influencer-emails/SKILL.md) | Collect creators' published business emails | A contact table; you pay only when an email is found |
 | [`lookalike-influencers`](plugins/influencer-data/skills/lookalike-influencers/SKILL.md) | Find creators like the ones that already work for you | Lookalikes per seed, by audience or by content |
 | [`linkedin-influencers`](plugins/influencer-data/skills/linkedin-influencers/SKILL.md) | Find B2B creators and Top Voices; analyze LinkedIn profiles | Active creators with a live activity check; engagement rate, posting frequency and best posts per profile |
+| [`tiktok-shop`](plugins/influencer-data/skills/tiktok-shop/SKILL.md) | Research TikTok Shop products and find the affiliates selling them | Best sellers with price, units sold and rating; affiliates with followers, bio emails and the videos they made |
 
 ## Pricing
 
@@ -194,6 +196,9 @@ Run the [`influencer-vetting`](plugins/influencer-data/skills/influencer-vetting
 **How do I get influencer emails?**
 The email finders return the business email a creator published on their profile, for usernames you have or for a niche. You pay only when an email is found. They don't guess addresses.
 
+**How do I find the affiliates selling a TikTok Shop product?**
+Paste the product links into the [TikTok Shop Affiliate Finder](https://apify.com/influencer-data/tiktok-shop-affiliate-finder), or give it a keyword to scan that niche's best sellers. Each row is a creator who posted videos selling those products, with followers, the emails written in their bio and links to the videos. Find the best sellers first with the [TikTok Shop Product Scraper](https://apify.com/influencer-data/tiktok-shop-product-scraper).
+
 **Do I need an Instagram, TikTok or LinkedIn account?**
 No. Nothing here logs in to a social platform or uses cookies.
 
@@ -205,7 +210,7 @@ Yes, with an HTTP request to the Apify API or Apify's native integrations. See [
 
 ## All Influencer Data Actors
 
-[Influencer Search](https://apify.com/influencer-data/influencer-search) · [Influencer Audience Report](https://apify.com/influencer-data/influencer-audience-report) · [Fake Follower Checker](https://apify.com/influencer-data/fake-follower-checker) · [Influencer Price Calculator](https://apify.com/influencer-data/influencer-price-calculator) · [Instagram Email Finder](https://apify.com/influencer-data/instagram-email-finder) · [TikTok Email Finder](https://apify.com/influencer-data/tiktok-email-finder) · [YouTube Email Finder](https://apify.com/influencer-data/youtube-email-finder) · [Similar Influencers Finder](https://apify.com/influencer-data/similar-influencers-finder) · [LinkedIn Influencer Search](https://apify.com/influencer-data/linkedin-influencer-search) · [LinkedIn Profile Analyzer](https://apify.com/influencer-data/linkedin-profile-analyzer) · [Instagram Influencer Search](https://apify.com/influencer-data/instagram-influencer-search) · [TikTok Influencer Search](https://apify.com/influencer-data/tiktok-influencer-search) · [Instagram Audience Demographics](https://apify.com/influencer-data/instagram-audience-demographics) · [TikTok Audience Demographics](https://apify.com/influencer-data/tiktok-audience-demographics)
+[Influencer Search](https://apify.com/influencer-data/influencer-search) · [Influencer Audience Report](https://apify.com/influencer-data/influencer-audience-report) · [Fake Follower Checker](https://apify.com/influencer-data/fake-follower-checker) · [Influencer Price Calculator](https://apify.com/influencer-data/influencer-price-calculator) · [Instagram Email Finder](https://apify.com/influencer-data/instagram-email-finder) · [TikTok Email Finder](https://apify.com/influencer-data/tiktok-email-finder) · [YouTube Email Finder](https://apify.com/influencer-data/youtube-email-finder) · [Similar Influencers Finder](https://apify.com/influencer-data/similar-influencers-finder) · [LinkedIn Influencer Search](https://apify.com/influencer-data/linkedin-influencer-search) · [LinkedIn Profile Analyzer](https://apify.com/influencer-data/linkedin-profile-analyzer) · [Instagram Influencer Search](https://apify.com/influencer-data/instagram-influencer-search) · [TikTok Influencer Search](https://apify.com/influencer-data/tiktok-influencer-search) · [Instagram Audience Demographics](https://apify.com/influencer-data/instagram-audience-demographics) · [TikTok Audience Demographics](https://apify.com/influencer-data/tiktok-audience-demographics) · [TikTok Shop Product Scraper](https://apify.com/influencer-data/tiktok-shop-product-scraper) · [TikTok Shop Affiliate Finder](https://apify.com/influencer-data/tiktok-shop-affiliate-finder)
 
 Questions or a missing filter? [Open an issue](https://github.com/influencer-data/influencer-marketing-skills/issues).
 

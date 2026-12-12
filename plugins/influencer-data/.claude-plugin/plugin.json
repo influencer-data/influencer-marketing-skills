@@ -1,8 +1,8 @@
 {
   "name": "influencer-data",
   "displayName": "Influencer Data",
-  "version": "1.1.1",
-  "description": "Influencer marketing skills for AI agents: find Instagram, TikTok, YouTube and LinkedIn influencers by niche and audience, get creator emails, check fake followers and audience demographics, estimate influencer prices, and analyze LinkedIn engagement, through the Influencer Data Actors on Apify.",
+  "version": "1.2.0",
+  "description": "Influencer marketing skills for AI agents: find Instagram, TikTok, YouTube and LinkedIn influencers by niche and audience, get creator emails, check fake followers and audience demographics, estimate influencer prices, analyze LinkedIn engagement, and research TikTok Shop best sellers and the affiliates selling them, through the Influencer Data Actors on Apify.",
   "author": {
     "name": "Influencer Data",
     "url": "https://apify.com/influencer-data"
@@ -26,7 +26,9 @@
     "fake-followers",
     "audience-demographics",
     "engagement-rate",
-    "b2b-influencers"
+    "b2b-influencers",
+    "tiktok-shop",
+    "tiktok-shop-affiliates"
   ],
   "privacyPolicyUrl": "https://docs.apify.com/legal/privacy-policy",
   "documentationUrl": "https://github.com/influencer-data/influencer-marketing-skills#readme",

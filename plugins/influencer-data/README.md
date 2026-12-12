@@ -2,7 +2,7 @@
 
 Find Instagram, TikTok, YouTube and LinkedIn influencers by niche and by who their audience is, check fake followers and audience demographics, get creators' business emails, and estimate what a post costs, by asking Claude.
 
-The plugin adds five skills and connects the [Influencer Data](https://apify.com/influencer-data) Actors on Apify as tools. The data comes from an index of 450M+ public creator profiles, so there's no Instagram, TikTok or LinkedIn login and nothing to scrape.
+The plugin adds six skills and connects the [Influencer Data](https://apify.com/influencer-data) Actors on Apify as tools. The data comes from an index of 450M+ public creator profiles, so there's no Instagram, TikTok or LinkedIn login and nothing to scrape.
 
 ## Get started
 
@@ -14,6 +14,7 @@ The plugin adds five skills and connects the [Influencer Data](https://apify.com
    - "Check @username for fake followers and tell me where their audience lives."
    - "Get the business emails for these 20 creators."
    - "Find LinkedIn creators who post about B2B SaaS and are still active."
+   - "What are the best-selling lip oils on TikTok Shop, and which affiliates sell them?"
 
 ## Skills
 
@@ -24,12 +25,13 @@ The plugin adds five skills and connects the [Influencer Data](https://apify.com
 | `influencer-emails` | Creators' published business emails, for usernames you have or by niche. |
 | `lookalike-influencers` | Creators similar to ones that already work for you, by audience or by content. |
 | `linkedin-influencers` | LinkedIn B2B creators and Top Voices, with a live activity check, plus engagement rate and posting rhythm of any profile. |
+| `tiktok-shop` | US TikTok Shop best sellers, store catalogs and the videos selling a product, plus the affiliates selling any product, with bio emails. |
 
 Each skill tells Claude what a run costs and how to read the numbers, and states the cost before larger runs.
 
 ## Pricing
 
-You pay per result on your own Apify account, with no subscription: for example $0.005 per creator found, $0.15 to $0.29 per audience report, and $0.025 per email found on Apify's free plan, less on paid plans. Searches that find nobody, creators that can't be found and rows without an email aren't charged. Prices are on each Actor's page in the Apify Store.
+You pay per result on your own Apify account, with no subscription: for example $0.005 per creator found, $0.15 to $0.29 per audience report, $0.025 per email found and $0.0015 per TikTok Shop product on Apify's free plan, less on paid plans. Searches that find nobody, creators that can't be found and rows without an email aren't charged. Prices are on each Actor's page in the Apify Store.
 
 ## Data and privacy
 
