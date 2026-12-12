@@ -28,5 +28,8 @@
     "engagement-rate",
     "b2b-influencers"
   ],
-  "privacyPolicyUrl": "https://docs.apify.com/legal/privacy-policy"
+  "privacyPolicyUrl": "https://docs.apify.com/legal/privacy-policy",
+  "documentationUrl": "https://github.com/influencer-data/influencer-marketing-skills#readme",
+  "supportUrl": "https://github.com/influencer-data/influencer-marketing-skills/issues",
+  "termsOfServiceUrl": "https://docs.apify.com/legal/general-terms-and-conditions"
 }
